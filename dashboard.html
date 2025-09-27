@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Master Your Skill — Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="masteryourskill.png" alt="Master Your Skill logo" class="logo logo-anim" />
+      <div class="brand-text">
+        <h1>Dashboard</h1>
+        <div class="tagline">Inspired by Malcolm Gladwell's 10,000 hours concept—track your time and tasks to level up your craft.</div>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+  <a href="player-stats.html">Player Stats</a>
+      <a href="profile.html">Profile</a>
+      <img id="navAvatar" class="nav-avatar" alt="Your avatar" />
+      <button id="openSettings" class="pill" type="button" title="Settings">⚙️ Settings</button>
+    </nav>
+    <div id="settingsPopover" class="settings-popover" hidden aria-labelledby="settingsTitle">
+      <div class="header">
+        <h3 id="settingsTitle">Settings</h3>
+        <button id="closeSettings" class="pill" type="button">Close ✖</button>
+      </div>
+      <div class="content">
+        <div class="form-row">
+          <label for="themeToggle">Theme</label>
+          <div id="themeToggle" class="segmented" role="tablist" aria-label="Theme">
+            <span class="thumb" aria-hidden="true"></span>
+            <button type="button" class="option" data-theme="light" role="tab" aria-selected="false" title="Light">
+              <span class="icon">☀️</span><span class="text">Light</span>
+            </button>
+            <button type="button" class="option" data-theme="dark" role="tab" aria-selected="false" title="Dark">
+              <span class="icon">🌙</span><span class="text">Dark</span>
+            </button>
+            <button type="button" class="option" data-theme="system" role="tab" aria-selected="false" title="System">
+              <span class="icon">🖥️</span><span class="text">System</span>
+            </button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="scaleRange">Text Size</label>
+          <div>
+            <input id="scaleRange" class="range" type="range" min="0.875" max="1.25" step="0.025" />
+            <div class="muted" style="margin-top:6px">Current: <span id="scaleOut">100%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>XP Over Time</h2>
+      <canvas id="xpOverTime"></canvas>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Time by Task</h2>
+        <canvas id="timeByTask"></canvas>
+      </div>
+      <div class="card">
+        <h2>Tasks Completed</h2>
+        <canvas id="tasksCompleted"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Local only. Your data is saved to your browser.</small>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

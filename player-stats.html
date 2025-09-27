@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Master Your Skill — Player Stats</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script>
+    // Respect one-time redirect; do nothing on this page.
+  </script>
+  <style>
+    .attr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .attr { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+    .attr .icon { font-size: 28px; }
+    .attr .label { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .attr .value { font-size: 32px; font-weight: 800; margin-top: 6px; }
+    .attr .next { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    @media (max-width: 720px) { .attr-grid { grid-template-columns: 1fr; } }
+  </style>
+ </head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-text">
+        <h1>Player Stats</h1>
+        <div class="tagline">A playful RPG layer over your leveling journey.</div>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="player-stats.html" class="active">Player Stats</a>
+      <a href="profile.html">Profile</a>
+      <img id="navAvatar" class="nav-avatar" alt="Your avatar" />
+      <button id="openSettings" class="pill" type="button" title="Settings">⚙️ Settings</button>
+    </nav>
+    <div id="settingsPopover" class="settings-popover" hidden aria-labelledby="settingsTitle">
+      <div class="header">
+        <h3 id="settingsTitle">Settings</h3>
+        <button id="closeSettings" class="pill" type="button">Close ✖</button>
+      </div>
+      <div class="content">
+        <div class="form-row">
+          <label for="themeToggle">Theme</label>
+          <div id="themeToggle" class="segmented" role="tablist" aria-label="Theme">
+            <span class="thumb" aria-hidden="true"></span>
+            <button type="button" class="option" data-theme="light" role="tab" aria-selected="false" title="Light">
+              <span class="icon">☀️</span><span class="text">Light</span>
+            </button>
+            <button type="button" class="option" data-theme="dark" role="tab" aria-selected="false" title="Dark">
+              <span class="icon">🌙</span><span class="text">Dark</span>
+            </button>
+            <button type="button" class="option" data-theme="system" role="tab" aria-selected="false" title="System">
+              <span class="icon">🖥️</span><span class="text">System</span>
+            </button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="scaleRange">Text Size</label>
+          <div>
+            <input id="scaleRange" class="range" type="range" min="0.875" max="1.25" step="0.025" />
+            <div class="muted" style="margin-top:6px">Current: <span id="scaleOut">100%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="rpg-panel">
+      <div class="panel-header">STATS</div>
+      <div class="rpg-grid">
+        <!-- Left: Hero -->
+        <div class="hero-card">
+          <div class="hero-frame">
+            <img id="heroImg" src="masteryourskill_v2.png" alt="Your hero" />
+          </div>
+          <div class="hero-meta">
+            <div class="hero-name" id="heroName">Adventurer</div>
+            <div class="hero-rank">Rank: <span id="rankOut">Noob</span></div>
+            <div class="hero-level">Level <span id="levelOut">1</span></div>
+          </div>
+        </div>
+
+        <!-- Right: Skills -->
+        <div class="skills-card">
+          <div class="skills-title">Skills ⭐</div>
+          <div class="skill">
+            <div class="skill-label">HP</div>
+            <div class="skill-bar hp"><div class="fill" id="hpBar"></div></div>
+            <div class="skill-values"><span id="hpOut">100</span> / <span id="hpMax">100</span></div>
+            <div class="skill-next" id="hpNext">Next level: +0</div>
+          </div>
+          <div class="skill">
+            <div class="skill-label">Strength</div>
+            <div class="skill-bar str"><div class="fill" id="strBar"></div></div>
+            <div class="skill-values"><span id="strOut">10</span> / <span id="strMax">10</span></div>
+            <div class="skill-next" id="strNext">Next level: +0</div>
+          </div>
+          <div class="skill">
+            <div class="skill-label">Knowledge</div>
+            <div class="skill-bar kn"><div class="fill" id="knBar"></div></div>
+            <div class="skill-values"><span id="knOut">10</span> / <span id="knMax">10</span></div>
+            <div class="skill-next" id="knNext">Next level: +0</div>
+          </div>
+
+          <div class="level-progress">
+            <div class="label">Progress to Next Level</div>
+            <div class="skill-bar xp"><div class="fill" id="lvlProgressFill"></div></div>
+            <div class="skill-next" id="lvlProgressText"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Local only. Your data is saved to your browser.</small>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/player.js"></script>
+</body>
+</html>
