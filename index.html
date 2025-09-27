@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Master Your Skill</title>
+  <script>
+    // Redirect first-time visitors to Profile; allow bypass with ?noRedirect=1
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var onboarded = localStorage.getItem('mys_onboarded') === '1';
+        if (!params.has('noRedirect') && !onboarded) {
+          // Only redirect when landing on index.html or root
+          var path = window.location.pathname;
+          if (path.endsWith('/') || path.endsWith('index.html')) {
+            window.location.replace('profile.html');
+          }
+        }
+      } catch (e) { /* no-op */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="masteryourskill.png" alt="Master Your Skill logo" class="logo logo-anim" />
+      <div class="brand-text">
+        <h1>Master Your Skill</h1>
+        <div class="tagline">Inspired by Malcolm Gladwell's 10,000 hours concept—track your time and tasks to level up your craft.</div>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+  <a href="player-stats.html">Player Stats</a>
+      <a href="profile.html">Profile</a>
+      <img id="navAvatar" class="nav-avatar" alt="Your avatar" />
+      <button id="openSettings" class="pill" type="button" title="Settings">⚙️ Settings</button>
+    </nav>
+    <div id="settingsPopover" class="settings-popover" hidden aria-labelledby="settingsTitle">
+      <div class="header">
+        <h3 id="settingsTitle">Settings</h3>
+        <button id="closeSettings" class="pill" type="button">Close ✖</button>
+      </div>
+      <div class="content">
+        <div class="form-row">
+          <label for="themeToggle">Theme</label>
+          <div id="themeToggle" class="segmented" role="tablist" aria-label="Theme">
+            <span class="thumb" aria-hidden="true"></span>
+            <button type="button" class="option" data-theme="light" role="tab" aria-selected="false" title="Light">
+              <span class="icon">☀️</span><span class="text">Light</span>
+            </button>
+            <button type="button" class="option" data-theme="dark" role="tab" aria-selected="false" title="Dark">
+              <span class="icon">🌙</span><span class="text">Dark</span>
+            </button>
+            <button type="button" class="option" data-theme="system" role="tab" aria-selected="false" title="System">
+              <span class="icon">🖥️</span><span class="text">System</span>
+            </button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="scaleRange">Text Size</label>
+          <div>
+            <input id="scaleRange" class="range" type="range" min="0.875" max="1.25" step="0.025" />
+            <div class="muted" style="margin-top:6px">Current: <span id="scaleOut">100%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <div class="stat">
+        <div class="label">Level</div>
+        <div class="value" id="level">1</div>
+      </div>
+      <div class="stat">
+        <div class="label">Rank</div>
+        <div class="value" id="rank">Noob</div>
+        <div class="sub" id="rankRange">Levels 1-10</div>
+      </div>
+      <div class="stat">
+        <div class="label">XP</div>
+        <div class="value" id="xp">0</div>
+        <div class="sub" id="xpToNext">0 / 100 to next</div>
+      </div>
+      <div class="stat">
+        <div class="label">Tasks Done</div>
+        <div class="value" id="tasksDone">0</div>
+      </div>
+    </section>
+
+    <section class="new-task card">
+      <h2>Add Task</h2>
+      <form id="taskForm">
+        <input type="text" id="taskTitle" placeholder="Task title" required />
+        <input type="number" id="taskXp" placeholder="XP reward (e.g., 50)" min="1" value="50" />
+        <select id="taskGoalType" title="Goal Type">
+          <option value="">No Goal</option>
+          <option value="hours">Hourly Goal</option>
+          <option value="units">Unit Goal</option>
+        </select>
+        <input type="number" id="taskGoalValue" placeholder="Goal value" min="0" step="0.25" />
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="tasks card">
+      <h2>Tasks</h2>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+
+    
+
+    <section class="session-log card">
+      <h2>Recent Sessions</h2>
+      <ul id="sessionList" class="session-list"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Local only. Your data is saved to your browser.</small>
+  </footer>
+
+  <!-- Timer Modal -->
+  <div id="timerOverlay" class="modal-overlay" hidden></div>
+  <div id="timerModal" class="modal" hidden aria-modal="true" role="dialog" aria-labelledby="timerTitle">
+    <div class="panel">
+      <div class="header">
+        <h3 id="timerTitle">Timer</h3>
+        <button id="closeTimer" class="pill" type="button">Close ✖</button>
+      </div>
+      <div class="content">
+        <div id="currentTaskLabel" class="muted">No task selected</div>
+        <div class="timerDisplay" id="timerDisplay">00:00:00</div>
+        <div class="timerControls">
+          <button id="startTimer">Start</button>
+          <button id="stopTimer" disabled>Stop</button>
+          <button id="resetTimer" disabled>Reset</button>
+        </div>
+        <div class="form-row">
+          <label for="targetValue">Target</label>
+          <div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input id="targetValue" class="select" type="number" min="0" step="0.25" placeholder="e.g., 25" />
+              <select id="targetUnit" class="select modern">
+                <option value="minutes">minutes</option>
+                <option value="hours">hours</option>
+              </select>
+            </div>
+            <div class="progress" id="timerProgress" style="margin-top:8px;">
+              <div class="fill" id="timerProgressFill" style="width:0%"></div>
+            </div>
+            <div class="muted" id="timerProgressText" style="margin-top:6px">No target set</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
